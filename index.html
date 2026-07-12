@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Oney Erika – Bestselling Romance Author. Enchanting stories that captivate the heart." />
+    <title>Oney Erika | Bestselling Romance Author</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+        @font-face { font-family:'Holland'; src:url('/fonts/Holland.ttf') format('ttf'); font-display:swap; }
+        :root { --primary:#F9A8D4; --primary-light:#FCE7F3; --accent:#BE185D; --text:#1F2937; --bg:#FFF1F5; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Courier Prime',monospace; color:var(--text); background:var(--bg); overflow-x:hidden; }
+        h1,h2,h3,h4,h5,h6 { font-family:'Holland',Georgia,serif; letter-spacing:0.02em; line-height:1.2; }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+        @keyframes pulse-glow { 0%,100%{box-shadow:0 0 20px rgba(249,168,212,0.3)} 50%{box-shadow:0 0 50px rgba(249,168,212,0.6)} }
+        @keyframes spin { to{transform:rotate(360deg)} }
+        @keyframes slideInLeft { from{opacity:0;transform:translateX(-60px)} to{opacity:1;transform:translateX(0)} }
+        @keyframes slideInRight { from{opacity:0;transform:translateX(60px)} to{opacity:1;transform:translateX(0)} }
+        @keyframes scaleIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+        .animate-fadeInUp { animation:fadeInUp 0.9s ease-out forwards; opacity:0; }
+        .animate-fadeIn { animation:fadeIn 1.2s ease-out forwards; opacity:0; }
+        .animate-slideInLeft { animation:slideInLeft 0.9s ease-out forwards; opacity:0; }
+        .animate-slideInRight { animation:slideInRight 0.9s ease-out forwards; opacity:0; }
+        .animate-scaleIn { animation:scaleIn 0.8s ease-out forwards; opacity:0; }
+        .animate-float { animation:float 4s ease-in-out infinite; }
+        .delay-100 { animation-delay:0.1s } .delay-200 { animation-delay:0.2s } .delay-300 { animation-delay:0.3s }
+        .delay-400 { animation-delay:0.4s } .delay-500 { animation-delay:0.5s } .delay-600 { animation-delay:0.6s }
+        .delay-700 { animation-delay:0.7s }
+        .reveal { opacity:0; transform:translateY(40px); transition:all 1s cubic-bezier(0.23,1,0.32,1); }
+        .reveal.active { opacity:1; transform:translateY(0); }
+        .glass { background:rgba(255,255,255,0.65); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.35); box-shadow:0 8px 40px rgba(190,24,93,0.06); }
+        .glass-dark { background:rgba(255,241,245,0.5); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(249,168,212,0.2); }
+        .btn-primary { background:linear-gradient(135deg,var(--primary),var(--accent)); color:white; padding:16px 36px; border-radius:50px; border:none; cursor:pointer; font-family:'Courier Prime',monospace; font-size:14px; letter-spacing:0.08em; transition:all 0.4s cubic-bezier(0.23,1,0.32,1); box-shadow:0 6px 40px rgba(190,24,93,0.15); position:relative; overflow:hidden; display:inline-block; text-decoration:none; text-transform:uppercase; }
+        .btn-primary:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 14px 50px rgba(190,24,93,0.25); animation:pulse-glow 2s infinite; }
+        .btn-primary::after { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent); transition:left 0.6s; }
+        .btn-primary:hover::after { left:100%; }
+        .btn-secondary { background:transparent; color:var(--accent); padding:16px 36px; border-radius:50px; border:2px solid var(--accent); cursor:pointer; font-family:'Courier Prime',monospace; font-size:14px; letter-spacing:0.08em; transition:all 0.4s cubic-bezier(0.23,1,0.32,1); display:inline-block; text-decoration:none; text-transform:uppercase; }
+        .btn-secondary:hover { background:var(--accent); color:white; transform:translateY(-3px); box-shadow:0 8px 30px rgba(190,24,93,0.2); }
+        .card { background:white; border-radius:24px; padding:28px; box-shadow:0 8px 40px rgba(190,24,93,0.08); transition:all 0.5s cubic-bezier(0.23,1,0.32,1); border:1px solid rgba(249,168,212,0.15); }
+        .card:hover { transform:translateY(-10px); box-shadow:0 20px 60px rgba(190,24,93,0.15); }
+        .book-card { position:relative; overflow:hidden; border-radius:24px; background:white; transition:all 0.5s cubic-bezier(0.23,1,0.32,1); border:1px solid rgba(249,168,212,0.15); }
+        .book-card:hover { transform:translateY(-12px) scale(1.02); box-shadow:0 20px 60px rgba(190,24,93,0.18); }
+        .book-card .book-overlay { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top,rgba(190,24,93,0.92),transparent); padding:40px 24px 24px; transform:translateY(100%); transition:transform 0.5s cubic-bezier(0.23,1,0.32,1); backdrop-filter:blur(4px); }
+        .book-card:hover .book-overlay { transform:translateY(0); }
+        .testimonial-card { background:white; border-radius:24px; padding:36px; box-shadow:0 8px 40px rgba(190,24,93,0.06); position:relative; transition:all 0.5s cubic-bezier(0.23,1,0.32,1); border:1px solid rgba(249,168,212,0.1); }
+        .testimonial-card::before { content:'"'; position:absolute; top:12px; left:24px; font-size:80px; color:var(--primary-light); font-family:'Georgia',serif; line-height:1; opacity:0.5; }
+        .testimonial-card:hover { transform:translateY(-6px); box-shadow:0 16px 50px rgba(190,24,93,0.12); }
+        .nav-link { position:relative; color:var(--text); text-decoration:none; padding:6px 0; transition:color 0.3s ease; font-size:13px; letter-spacing:0.05em; }
+        .nav-link::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:linear-gradient(90deg,var(--primary),var(--accent)); transition:width 0.4s cubic-bezier(0.23,1,0.32,1); }
+        .nav-link:hover::after { width:100%; }
+        .nav-link:hover { color:var(--accent); }
+        .slider-container { overflow:hidden; position:relative; }
+        .slider-track { display:flex; transition:transform 0.6s cubic-bezier(0.23,1,0.32,1); }
+        .slider-dot { width:10px; height:10px; border-radius:50%; background:var(--primary-light); cursor:pointer; transition:all 0.4s ease; border:2px solid transparent; }
+        .slider-dot.active { background:var(--accent); width:36px; border-radius:6px; border-color:var(--accent); }
+        .gradient-text { background:linear-gradient(135deg,var(--accent),var(--primary),var(--accent)); background-size:200% 200%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 4s ease infinite; }
+        .loading-screen { position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg); display:flex; align-items:center; justify-content:center; z-index:9999; transition:opacity 0.6s ease,visibility 0.6s ease; }
+        .loading-screen.hidden { opacity:0; visibility:hidden; }
+        .loading-spinner { width:60px; height:60px; border:3px solid var(--primary-light); border-top-color:var(--accent); border-radius:50%; animation:spin 0.9s linear infinite; }
+        .mobile-menu { transform:translateX(100%); transition:transform 0.5s cubic-bezier(0.23,1,0.32,1); }
+        .mobile-menu.open { transform:translateX(0); }
+        .cart-badge { position:absolute; top:-6px; right:-6px; background:var(--accent); color:white; font-size:10px; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; box-shadow:0 2px 12px rgba(190,24,93,0.3); }
+        .input-field { width:100%; padding:16px 24px; border:2px solid rgba(249,168,212,0.2); border-radius:16px; background:white; font-family:'Courier Prime',monospace; font-size:14px; color:var(--text); transition:all 0.4s ease; outline:none; }
+        .input-field:focus { border-color:var(--primary); box-shadow:0 0 0 6px rgba(249,168,212,0.15); }
+        .input-field::placeholder { color:#B0A8B5; }
+        .toast { position:fixed; bottom:30px; right:30px; background:white; padding:18px 28px; border-radius:16px; box-shadow:0 16px 50px rgba(190,24,93,0.15); display:flex; align-items:center; gap:14px; z-index:2000; transform:translateX(120%); transition:transform 0.5s cubic-bezier(0.23,1,0.32,1); border-left:5px solid var(--accent); }
+        .toast.show { transform:translateX(0); }
+        .newsletter-section { background:linear-gradient(135deg,var(--primary-light),white); position:relative; overflow:hidden; }
+        .newsletter-section::before { content:''; position:absolute; top:-40%; right:-15%; width:600px; height:600px; background:radial-gradient(circle,rgba(249,168,212,0.15),transparent 70%); border-radius:50%; }
+        .hero-pattern { position:absolute; top:0; left:0; width:100%; height:100%; background-image:radial-gradient(circle at 20% 50%,rgba(249,168,212,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(190,24,93,0.04) 0%,transparent 50%),radial-gradient(circle at 40% 80%,rgba(249,168,212,0.06) 0%,transparent 50%); pointer-events:none; }
+        .hero-glow { position:absolute; width:600px; height:600px; border-radius:50%; filter:blur(120px); opacity:0.3; pointer-events:none; }
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:var(--bg); }
+        ::-webkit-scrollbar-thumb { background:linear-gradient(180deg,var(--primary),var(--accent)); border-radius:4px; }
+        .shimmer-text { background:linear-gradient(135deg,var(--accent),var(--primary),var(--accent)); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 3s linear infinite; }
+        @media(max-width:768px){ h1{font-size:2.6rem!important} h2{font-size:2rem!important} h3{font-size:1.4rem!important} }
+        @media(max-width:640px){ .toast{left:16px;right:16px;bottom:16px} }
+        .stat-card { background:rgba(255,255,255,0.6); backdrop-filter:blur(8px); border:1px solid rgba(249,168,212,0.15); border-radius:20px; padding:20px 24px; transition:all 0.4s ease; }
+        .stat-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(190,24,93,0.08); }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="text-center">
+            <div class="loading-spinner mx-auto mb-4"></div>
+            <p class="text-[#BE185D] font-body text-xs tracking-[0.3em] uppercase">Opening a world of stories</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center gap-3 group" aria-label="Oney Erika Home">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] flex items-center justify-center shadow-lg shadow-[#BE185D]/20 group-hover:scale-105 transition-transform">
+                        <span class="text-white font-heading text-xl">OE</span>
+                    </div>
+                    <span class="font-heading text-2xl text-[#BE185D] tracking-wide">Oney Erika</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="/index.html" class="nav-link">Home</a>
+                    <a href="/about.html" class="nav-link">About</a>
+                    <a href="/books.html" class="nav-link">Books</a>
+                    <a href="/e-book-store.html" class="nav-link">eBooks</a>
+                    <a href="/paperback.html" class="nav-link">Paperback</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="newsletter.html" class="nav-link">Newsletter</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="relative p-2 hover:bg-[#FCE7F3] rounded-full transition-colors" aria-label="Shopping Cart">
+                        <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <button class="md:hidden p-2" id="mobileMenuBtn" aria-label="Open Menu">
+                        <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed inset-y-0 right-0 w-80 bg-white z-50 shadow-2xl" id="mobileMenu">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-10">
+                <span class="font-heading text-2xl text-[#BE185D]">Menu</span>
+                <button id="closeMobileMenu" class="p-2" aria-label="Close Menu">
+                    <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="flex flex-col gap-5">
+                <a href="/index.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Home</a>
+                <a href="/about.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">About</a>
+                <a href="/books.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Books</a>
+                <a href="/e-book-store.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">eBooks</a>
+                <a href="/paperback.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Paperback</a>
+                <a href="/contact.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Contact</a>
+                <a href="/newsletter.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Newsletter</a>
+                <a href="/admin.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Admin</a>
+            </div>
+        </div>
+    </div>
+    <div class="fixed inset-0 bg-black/25 z-40 hidden" id="mobileMenuOverlay"></div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="hero-pattern"></div>
+        <div class="hero-glow top-20 left-10 bg-[#F9A8D4]"></div>
+        <div class="hero-glow bottom-20 right-10 bg-[#BE185D]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="text-center lg:text-left">
+                    <p class="text-[#BE185D] font-body text-sm tracking-[0.3em] mb-5 animate-fadeInUp">BESTSELLING ROMANCE AUTHOR</p>
+                    <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl text-[#1F2937] mb-6 animate-fadeInUp delay-100">
+                        Oney <span class="gradient-text">Erika</span>
+                    </h1>
+                    <p class="font-body text-lg text-gray-600 mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed animate-fadeInUp delay-200">
+                        Weaving tales of love, passion, and destiny. Step into worlds where hearts collide and dreams bloom.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fadeInUp delay-300">
+                        <a href="#" class="btn-primary">Explore Books</a>
+                        <a href="#" class="btn-secondary">Read Sample</a>
+                    </div>
+                    <div class="flex gap-10 mt-14 justify-center lg:justify-start animate-fadeInUp delay-400">
+                        <div class="stat-card text-center"><p class="font-heading text-3xl text-[#BE185D]">15+</p><p class="font-body text-xs text-gray-500 mt-1 uppercase tracking-wider">Novels</p></div>
+                        <div class="stat-card text-center"><p class="font-heading text-3xl text-[#BE185D]">3M+</p><p class="font-body text-xs text-gray-500 mt-1 uppercase tracking-wider">Readers</p></div>
+                        <div class="stat-card text-center"><p class="font-heading text-3xl text-[#BE185D]">7</p><p class="font-body text-xs text-gray-500 mt-1 uppercase tracking-wider">Bestsellers</p></div>
+                    </div>
+                </div>
+                <div class="relative animate-slideInRight delay-200">
+                    <div class="relative mx-auto w-80 h-96 md:w-96 md:h-[480px]">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] rounded-[40px] rotate-6 opacity-20"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#FCE7F3] to-white rounded-[40px] -rotate-3"></div>
+                        <img src="/images/author.png" alt="Oney Erika - Author Portrait" class="relative z-10 w-full h-full object-cover rounded-[40px] shadow-2xl animate-float" loading="eager">
+                        <div class="absolute -bottom-4 -left-4 bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-xl z-20 animate-fadeInUp delay-600 border border-pink-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] flex items-center justify-center shadow-md">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                </div>
+                                <div><p class="font-heading text-lg text-[#BE185D]">#1 Bestseller</p><p class="font-body text-xs text-gray-500">New York Times</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-[#BE185D]/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[#BE185D] font-body text-sm tracking-[0.3em] mb-4">LATEST RELEASES</p>
+                <h2 class="font-heading text-4xl md:text-5xl text-[#1F2937] mb-4">Enchanting <span class="gradient-text">Stories</span></h2>
+                <p class="font-body text-gray-600 max-w-2xl mx-auto">Discover my latest novels — each one a journey of the heart, waiting for you.</p>
+            </div>
+            <div class="slider-container reveal">
+                <div class="slider-track" id="bookSlider">
+                    <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] px-4">
+                        <div class="book-card">
+                            <div class="relative h-80 overflow-hidden rounded-t-2xl">
+                                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop" alt="Whispers of the Heart" class="w-full h-full object-cover transition-transform duration-700 book-card:hover:scale-105">
+                                <div class="book-overlay"><a href="#" class="btn-primary text-sm w-full text-center block">Buy Now</a></div>
+                            </div>
+                            <div class="p-6">
+                                <span class="inline-block px-3 py-1 bg-[#FCE7F3] text-[#BE185D] text-xs rounded-full mb-3 tracking-wider">Romance</span>
+                                <h3 class="font-heading text-xl text-[#1F2937] mb-2">Whispers of the Heart</h3>
+                                <p class="font-body text-sm text-gray-500 mb-4">A tale of forbidden love that transcends time and distance.</p>
+                                <div class="flex items-center justify-between"><span class="font-heading text-2xl text-[#BE185D]">$14.99</span><div class="flex gap-1">★★★★★</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] px-4">
+                        <div class="book-card">
+                            <div class="relative h-80 overflow-hidden rounded-t-2xl">
+                                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop" alt="Midnight Promises" class="w-full h-full object-cover transition-transform duration-700 book-card:hover:scale-105">
+                                <div class="book-overlay"><a href="#" class="btn-primary text-sm w-full text-center block">Buy Now</a></div>
+                            </div>
+                            <div class="p-6">
+                                <span class="inline-block px-3 py-1 bg-[#FCE7F3] text-[#BE185D] text-xs rounded-full mb-3 tracking-wider">Contemporary</span>
+                                <h3 class="font-heading text-xl text-[#1F2937] mb-2">Midnight Promises</h3>
+                                <p class="font-body text-sm text-gray-500 mb-4">When the clock strikes twelve, secrets unravel and love blooms.</p>
+                                <div class="flex items-center justify-between"><span class="font-heading text-2xl text-[#BE185D]">$16.99</span><div class="flex gap-1">★★★★★</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] px-4">
+                        <div class="book-card">
+                            <div class="relative h-80 overflow-hidden rounded-t-2xl">
+                                <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop" alt="The Garden of Dreams" class="w-full h-full object-cover transition-transform duration-700 book-card:hover:scale-105">
+                                <div class="book-overlay"><a href="#" class="btn-primary text-sm w-full text-center block">Buy Now</a></div>
+                            </div>
+                            <div class="p-6">
+                                <span class="inline-block px-3 py-1 bg-[#FCE7F3] text-[#BE185D] text-xs rounded-full mb-3 tracking-wider">Historical</span>
+                                <h3 class="font-heading text-xl text-[#1F2937] mb-2">The Garden of Dreams</h3>
+                                <p class="font-body text-sm text-gray-500 mb-4">In a world of elegance, two souls find each other against all odds.</p>
+                                <div class="flex items-center justify-between"><span class="font-heading text-2xl text-[#BE185D]">$18.99</span><div class="flex gap-1">★★★★★</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-3 mt-10">
+                    <button class="slider-dot active" data-slide="0" aria-label="Slide 1"></button>
+                    <button class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+                    <button class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+                </div>
+            </div>
+            <div class="text-center mt-14 reveal"><a href="#" class="btn-secondary">View All Books</a></div>
+        </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#FCE7F3]/20 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="relative mx-auto w-72 h-96 md:w-80 md:h-[420px]">
+                        <div class="absolute inset-4 bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] rounded-[30px] opacity-20"></div>
+                        <img src="/images/author.png" alt="Oney Erika writing" class="relative z-10 w-full h-full object-cover rounded-[30px] shadow-xl" loading="lazy">
+                    </div>
+                    <div class="absolute -top-6 -right-6 w-28 h-28 bg-gradient-to-br from-[#F9A8D4]/30 to-[#BE185D]/20 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-6 -left-6 w-36 h-36 bg-gradient-to-br from-[#BE185D]/20 to-[#F9A8D4]/30 rounded-full blur-2xl"></div>
+                </div>
+                <div class="reveal">
+                    <p class="text-[#BE185D] font-body text-sm tracking-[0.3em] mb-4">ABOUT THE AUTHOR</p>
+                    <h2 class="font-heading text-4xl md:text-5xl text-[#1F2937] mb-6">The Story <span class="gradient-text">Behind</span> the Words</h2>
+                    <p class="font-body text-gray-600 mb-6 leading-relaxed">Oney Erika is an award-winning romance author whose stories have touched millions of hearts worldwide. With a background in literature and a passion for emotional storytelling, she crafts narratives that linger long after the final page.</p>
+                    <p class="font-body text-gray-600 mb-8 leading-relaxed">Her debut novel, "Whispers of the Heart," became an instant bestseller, earning her a devoted readership and critical acclaim. Since then, she has published fifteen novels, each exploring the depths of love and human connection.</p>
+                    <a href="#" class="btn-primary">Read Full Bio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[#BE185D] font-body text-sm tracking-[0.3em] mb-4">READER LOVE</p>
+                <h2 class="font-heading text-4xl md:text-5xl text-[#1F2937] mb-4">Heartfelt <span class="gradient-text">Testimonials</span></h2>
+                <p class="font-body text-gray-600 max-w-2xl mx-auto">What readers are saying about the worlds Oney Erika creates.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card reveal">
+                    <div class="relative z-10">
+                        <p class="font-body text-gray-600 mb-6 leading-relaxed pt-8">"Oney Erika has a gift for making you feel every emotion. I laughed, I cried, and I fell in love with her characters. A truly magical reading experience."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Sarah Mitchell" class="w-12 h-12 rounded-full object-cover border-2 border-pink-100">
+                            <div><p class="font-heading text-[#BE185D]">Sarah Mitchell</p><p class="font-body text-xs text-gray-500">Book Blogger</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="relative z-10">
+                        <p class="font-body text-gray-600 mb-6 leading-relaxed pt-8">"The way Oney weaves her stories is masterful. Each book feels like coming home to old friends. I can't recommend her enough!"</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="James Cooper" class="w-12 h-12 rounded-full object-cover border-2 border-pink-100">
+                            <div><p class="font-heading text-[#BE185D]">James Cooper</p><p class="font-body text-xs text-gray-500">Avid Reader</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="relative z-10">
+                        <p class="font-body text-gray-600 mb-6 leading-relaxed pt-8">"I've read every single book by Oney Erika, and they keep getting better. Her character development is unparalleled in the romance genre."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Emma Thompson" class="w-12 h-12 rounded-full object-cover border-2 border-pink-100">
+                            <div><p class="font-heading text-[#BE185D]">Emma Thompson</p><p class="font-body text-xs text-gray-500">Librarian</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="reveal">
+                <p class="text-[#BE185D] font-body text-sm tracking-[0.3em] mb-4">STAY CONNECTED</p>
+                <h2 class="font-heading text-4xl md:text-5xl text-[#1F2937] mb-4">Join the <span class="gradient-text">Circle</span></h2>
+                <p class="font-body text-gray-600 mb-10 max-w-xl mx-auto">Be the first to know about new releases, exclusive content, and special offers. No spam, just love.</p>
+                <form id="newsletterForm" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto" onsubmit="handleNewsletterSubmit(event)">
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email address" class="input-field flex-1" required aria-label="Email address for newsletter">
+                    <button type="submit" class="btn-primary whitespace-nowrap">Subscribe</button>
+                </form>
+                <p class="font-body text-xs text-gray-400 mt-5">Join 50,000+ readers. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-[#FCE7F3]/30 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] flex items-center justify-center"><span class="text-white font-heading text-lg">OE</span></div>
+                        <span class="font-heading text-2xl text-[#BE185D]">Oney Erika</span>
+                    </div>
+                    <p class="font-body text-sm text-gray-500 leading-relaxed">Crafting stories that warm the heart and stir the soul. Thank you for being part of this journey.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading text-lg text-[#1F2937] mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Home</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">About</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Books</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading text-lg text-[#1F2937] mb-6">Shop</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">eBooks</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Paperback</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Newsletter</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Admin</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading text-lg text-[#1F2937] mb-6">Connect</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-11 h-11 rounded-full bg-[#FCE7F3] flex items-center justify-center hover:bg-[#F9A8D4] transition-all duration-300 hover:scale-110" aria-label="Instagram"><svg class="w-5 h-5 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="#" class="w-11 h-11 rounded-full bg-[#FCE7F3] flex items-center justify-center hover:bg-[#F9A8D4] transition-all duration-300 hover:scale-110" aria-label="Twitter"><svg class="w-5 h-5 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                        <a href="#" class="w-11 h-11 rounded-full bg-[#FCE7F3] flex items-center justify-center hover:bg-[#F9A8D4] transition-all duration-300 hover:scale-110" aria-label="Facebook"><svg class="w-5 h-5 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-[#FCE7F3]/30 mt-12 pt-8 text-center">
+                <p class="font-body text-sm text-gray-400">&copy; 2026 Oney Erika. All rights reserved. Made with love.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span class="font-body text-sm text-[#1F2937]" id="toastMessage">Success!</span>
+    </div>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 900);
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            mobileMenuOverlay.classList.remove('hidden');
+        });
+
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            mobileMenuOverlay.classList.add('hidden');
+        });
+
+        mobileMenuOverlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            mobileMenuOverlay.classList.add('hidden');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Book Slider
+        let currentSlide = 0;
+        const slider = document.getElementById('bookSlider');
+        const dots = document.querySelectorAll('.slider-dot');
+        const slidesCount = 3;
+
+        function goToSlide(index) {
+            currentSlide = index;
+            const slideWidth = window.innerWidth >= 1024 ? 33.333 : (window.innerWidth >= 768 ? 50 : 100);
+            slider.style.transform = `translateX(-${index * slideWidth}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToSlide(index));
+        });
+
+        // Auto-slide
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slidesCount;
+            goToSlide(currentSlide);
+        }, 5000);
+
+        // Cart
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+        }
+        updateCartBadge();
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        // Newsletter
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('newsletterEmail').value;
+            const subscribers = JSON.parse(localStorage.getItem('subscribers') || '[]');
+            if (!subscribers.includes(email)) {
+                subscribers.push(email);
+                localStorage.setItem('subscribers', JSON.stringify(subscribers));
+                showToast('✨ Welcome to the circle!');
+                document.getElementById('newsletterForm').reset();
+            } else {
+                showToast('You are already subscribed!');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Buy paperback books by Oney Erika. Beautifully printed editions available worldwide." />
+    <title>Paperback · Oney Erika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+        @font-face { font-family:'Holland'; src:url('https://fonts.cdnfonts.com/s/29954/Holland.woff') format('woff'); font-display:swap; }
+        :root { --primary:#F9A8D4; --primary-light:#FCE7F3; --accent:#BE185D; --text:#1F2937; --bg:#FFF1F5; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Courier Prime',monospace; color:var(--text); background:var(--bg); overflow-x:hidden; }
+        h1,h2,h3,h4,h5,h6 { font-family:'Holland',Georgia,serif; letter-spacing:0.02em; line-height:1.2; }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+        @keyframes pulse-glow { 0%,100%{box-shadow:0 0 20px rgba(249,168,212,0.3)} 50%{box-shadow:0 0 50px rgba(249,168,212,0.6)} }
+        @keyframes spin { to{transform:rotate(360deg)} }
+        @keyframes slideInRight { from{opacity:0;transform:translateX(60px)} to{opacity:1;transform:translateX(0)} }
+        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+        .animate-fadeInUp { animation:fadeInUp 0.9s ease-out forwards; opacity:0; }
+        .animate-fadeIn { animation:fadeIn 1.2s ease-out forwards; opacity:0; }
+        .animate-slideInRight { animation:slideInRight 0.9s ease-out forwards; opacity:0; }
+        .animate-float { animation:float 4s ease-in-out infinite; }
+        .delay-100 { animation-delay:0.1s } .delay-200 { animation-delay:0.2s } .delay-300 { animation-delay:0.3s }
+        .delay-400 { animation-delay:0.4s } .delay-500 { animation-delay:0.5s } .delay-600 { animation-delay:0.6s }
+        .reveal { opacity:0; transform:translateY(40px); transition:all 1s cubic-bezier(0.23,1,0.32,1); }
+        .reveal.active { opacity:1; transform:translateY(0); }
+        .glass { background:rgba(255,255,255,0.65); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.35); box-shadow:0 8px 40px rgba(190,24,93,0.06); }
+        .btn-primary { background:linear-gradient(135deg,var(--primary),var(--accent)); color:white; padding:16px 36px; border-radius:50px; border:none; cursor:pointer; font-family:'Courier Prime',monospace; font-size:14px; letter-spacing:0.08em; transition:all 0.4s cubic-bezier(0.23,1,0.32,1); box-shadow:0 6px 40px rgba(190,24,93,0.15); position:relative; overflow:hidden; display:inline-block; text-decoration:none; text-transform:uppercase; }
+        .btn-primary:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 14px 50px rgba(190,24,93,0.25); animation:pulse-glow 2s infinite; }
+        .btn-primary::after { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent); transition:left 0.6s; }
+        .btn-primary:hover::after { left:100%; }
+        .btn-secondary { background:transparent; color:var(--accent); padding:16px 36px; border-radius:50px; border:2px solid var(--accent); cursor:pointer; font-family:'Courier Prime',monospace; font-size:14px; letter-spacing:0.08em; transition:all 0.4s cubic-bezier(0.23,1,0.32,1); display:inline-block; text-decoration:none; text-transform:uppercase; }
+        .btn-secondary:hover { background:var(--accent); color:white; transform:translateY(-3px); box-shadow:0 8px 30px rgba(190,24,93,0.2); }
+        .card { background:white; border-radius:24px; padding:28px; box-shadow:0 8px 40px rgba(190,24,93,0.08); transition:all 0.5s cubic-bezier(0.23,1,0.32,1); border:1px solid rgba(249,168,212,0.15); }
+        .card:hover { transform:translateY(-10px); box-shadow:0 20px 60px rgba(190,24,93,0.15); }
+        .nav-link { position:relative; color:var(--text); text-decoration:none; padding:6px 0; transition:color 0.3s ease; font-size:13px; letter-spacing:0.05em; }
+        .nav-link::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:linear-gradient(90deg,var(--primary),var(--accent)); transition:width 0.4s cubic-bezier(0.23,1,0.32,1); }
+        .nav-link:hover::after { width:100%; }
+        .nav-link:hover { color:var(--accent); }
+        .gradient-text { background:linear-gradient(135deg,var(--accent),var(--primary),var(--accent)); background-size:200% 200%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 4s ease infinite; }
+        .loading-screen { position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg); display:flex; align-items:center; justify-content:center; z-index:9999; transition:opacity 0.6s ease,visibility 0.6s ease; }
+        .loading-screen.hidden { opacity:0; visibility:hidden; }
+        .loading-spinner { width:60px; height:60px; border:3px solid var(--primary-light); border-top-color:var(--accent); border-radius:50%; animation:spin 0.9s linear infinite; }
+        .mobile-menu { transform:translateX(100%); transition:transform 0.5s cubic-bezier(0.23,1,0.32,1); }
+        .mobile-menu.open { transform:translateX(0); }
+        .cart-badge { position:absolute; top:-6px; right:-6px; background:var(--accent); color:white; font-size:10px; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; box-shadow:0 2px 12px rgba(190,24,93,0.3); }
+        .toast { position:fixed; bottom:30px; right:30px; background:white; padding:18px 28px; border-radius:16px; box-shadow:0 16px 50px rgba(190,24,93,0.15); display:flex; align-items:center; gap:14px; z-index:2000; transform:translateX(120%); transition:transform 0.5s cubic-bezier(0.23,1,0.32,1); border-left:5px solid var(--accent); }
+        .toast.show { transform:translateX(0); }
+        .book-card { position:relative; overflow:hidden; border-radius:24px; background:white; transition:all 0.5s cubic-bezier(0.23,1,0.32,1); border:1px solid rgba(249,168,212,0.15); }
+        .book-card:hover { transform:translateY(-12px) scale(1.02); box-shadow:0 20px 60px rgba(190,24,93,0.18); }
+        .feature-icon { width:60px; height:60px; border-radius:18px; background:linear-gradient(135deg,var(--primary),var(--accent)); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; box-shadow:0 8px 30px rgba(190,24,93,0.15); }
+        .ingram-placeholder { background:linear-gradient(135deg, #f8f9fa, #f1f3f5); border:2px dashed #dee2e6; border-radius:24px; padding:48px 32px; text-align:center; transition:all 0.4s cubic-bezier(0.23,1,0.32,1); }
+        .ingram-placeholder:hover { border-color:var(--primary); background:linear-gradient(135deg, var(--primary-light), white); transform:translateY(-4px); box-shadow:0 12px 40px rgba(190,24,93,0.08); }
+        .hero-glow { position:absolute; width:500px; height:500px; border-radius:50%; filter:blur(120px); opacity:0.25; pointer-events:none; }
+        .retailer-btn { display:flex; align-items:center; gap:12px; padding:16px 28px; background:white; border-radius:20px; border:1px solid rgba(249,168,212,0.15); transition:all 0.4s cubic-bezier(0.23,1,0.32,1); box-shadow:0 4px 20px rgba(190,24,93,0.04); text-decoration:none; color:var(--text); }
+        .retailer-btn:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(190,24,93,0.1); border-color:var(--primary); background:var(--primary-light); }
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:var(--bg); }
+        ::-webkit-scrollbar-thumb { background:linear-gradient(180deg,var(--primary),var(--accent)); border-radius:4px; }
+        @media(max-width:768px){ h1{font-size:2.6rem!important} h2{font-size:2rem!important} }
+        @media(max-width:640px){ .toast{left:16px;right:16px;bottom:16px} }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="text-center">
+            <div class="loading-spinner mx-auto mb-4"></div>
+            <p class="text-[#BE185D] font-body text-xs tracking-[0.3em] uppercase">Opening a world of stories</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center gap-3 group" aria-label="Oney Erika Home">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] flex items-center justify-center shadow-lg shadow-[#BE185D]/20 group-hover:scale-105 transition-transform">
+                        <span class="text-white font-heading text-xl">OE</span>
+                    </div>
+                    <span class="font-heading text-2xl text-[#BE185D] tracking-wide">Oney Erika</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="/index.html" class="nav-link">Home</a>
+                    <a href="/about.html" class="nav-link">About</a>
+                    <a href="/books.html" class="nav-link">Books</a>
+                    <a href="e-book-store.html" class="nav-link">eBooks</a>
+                    <a href="/paperback.html" class="nav-link border-b-2 border-[#BE185D]">Paperback</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="/newsletter.html" class="nav-link">Newsletter</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="relative p-2 hover:bg-[#FCE7F3] rounded-full transition-colors" aria-label="Shopping Cart">
+                        <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <button class="md:hidden p-2" id="mobileMenuBtn" aria-label="Open Menu">
+                        <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed inset-y-0 right-0 w-80 bg-white z-50 shadow-2xl" id="mobileMenu">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-10">
+                <span class="font-heading text-2xl text-[#BE185D]">Menu</span>
+                <button id="closeMobileMenu" class="p-2" aria-label="Close Menu">
+                    <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="flex flex-col gap-5">
+                <a href="/index.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Home</a>
+                <a href="/about.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">About</a>
+                <a href="/books.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Books</a>
+                <a href="/e-book-store.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">eBooks</a>
+                <a href="/paperback.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors border-b-2 border-[#BE185D]">Paperback</a>
+                <a href="/contact.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Contact</a>
+                <a href="/newsletter.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Newsletter</a>
+                <a href="#" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Admin</a>
+            </div>
+        </div>
+    </div>
+    <div class="fixed inset-0 bg-black/25 z-40 hidden" id="mobileMenuOverlay"></div>
+
+    <!-- Hero -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="hero-glow top-20 left-10 bg-[#F9A8D4]"></div>
+        <div class="hero-glow bottom-10 right-20 bg-[#BE185D]"></div>
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#FCE7F3]/30 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center reveal">
+                <p class="text-[#BE185D] font-body text-sm tracking-[0.3em] mb-4">PHYSICAL EDITIONS</p>
+                <h1 class="font-heading text-5xl md:text-6xl text-[#1F2937] mb-6">Paperback <span class="gradient-text">Collection</span></h1>
+                <p class="font-body text-gray-600 max-w-2xl mx-auto text-lg">Hold the magic in your hands. Beautifully printed editions, perfect for your bookshelf or as a gift.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-16 bg-white/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center reveal">
+                    <div class="feature-icon">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <h3 class="font-heading text-xl text-[#1F2937] mb-2">Premium Quality</h3>
+                    <p class="font-body text-sm text-gray-500">Acid-free paper with elegant matte covers and perfect binding.</p>
+                </div>
+                <div class="text-center reveal">
+                    <div class="feature-icon">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="font-heading text-xl text-[#1F2937] mb-2">Worldwide Shipping</h3>
+                    <p class="font-body text-sm text-gray-500">Delivered to your doorstep anywhere in the world.</p>
+                </div>
+                <div class="text-center reveal">
+                    <div class="feature-icon">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+                    </div>
+                    <h3 class="font-heading text-xl text-[#1F2937] mb-2">Signed Copies</h3>
+                    <p class="font-body text-sm text-gray-500">Limited edition signed copies available for collectors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paperback Books -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[#BE185D] font-body text-sm tracking-[0.3em] mb-4">SHOP NOW</p>
+                <h2 class="font-heading text-4xl md:text-5xl text-[#1F2937] mb-4">Available <span class="gradient-text">Paperbacks</span></h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Book 1 -->
+                <div class="book-card reveal">
+                    <div class="relative h-80 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop" alt="Whispers of the Heart Paperback" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-[#BE185D] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">Bestseller</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl text-[#1F2937] mb-2">Whispers of the Heart</h3>
+                        <p class="font-body text-sm text-gray-500 mb-4">Paperback Edition · 342 pages</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-heading text-2xl text-[#BE185D]">$14.99</span>
+                            <span class="text-xs text-green-600 bg-green-50 px-3 py-1 rounded-full font-body">In Stock</span>
+                        </div>
+                        <a href="https://www.amazon.com" target="_blank" class="btn-primary w-full text-center block text-sm">Buy on Amazon</a>
+                    </div>
+                </div>
+
+                <!-- Book 2 -->
+                <div class="book-card reveal">
+                    <div class="relative h-80 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop" alt="Midnight Promises Paperback" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl text-[#1F2937] mb-2">Midnight Promises</h3>
+                        <p class="font-body text-sm text-gray-500 mb-4">Paperback Edition · 398 pages</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-heading text-2xl text-[#BE185D]">$16.99</span>
+                            <span class="text-xs text-green-600 bg-green-50 px-3 py-1 rounded-full font-body">In Stock</span>
+                        </div>
+                        <a href="https://www.amazon.com" target="_blank" class="btn-primary w-full text-center block text-sm">Buy on Amazon</a>
+                    </div>
+                </div>
+
+                <!-- Book 3 -->
+                <div class="book-card reveal">
+                    <div class="relative h-80 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop" alt="The Garden of Dreams Paperback" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-gradient-to-r from-[#F9A8D4] to-[#BE185D] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">Signed Edition</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl text-[#1F2937] mb-2">The Garden of Dreams</h3>
+                        <p class="font-body text-sm text-gray-500 mb-4">Paperback Edition · 456 pages</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-heading text-2xl text-[#BE185D]">$18.99</span>
+                            <span class="text-xs text-orange-600 bg-orange-50 px-3 py-1 rounded-full font-body">Limited</span>
+                        </div>
+                        <a href="https://www.amazon.com" target="_blank" class="btn-primary w-full text-center block text-sm">Buy on Amazon</a>
+                    </div>
+                </div>
+
+                <!-- Book 4 -->
+                <div class="book-card reveal">
+                    <div class="relative h-80 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&h=600&fit=crop" alt="Eternal Embrace Paperback" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl text-[#1F2937] mb-2">Eternal Embrace</h3>
+                        <p class="font-body text-sm text-gray-500 mb-4">Paperback Edition · 512 pages</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-heading text-2xl text-[#BE185D]">$15.99</span>
+                            <span class="text-xs text-green-600 bg-green-50 px-3 py-1 rounded-full font-body">In Stock</span>
+                        </div>
+                        <a href="https://www.amazon.com" target="_blank" class="btn-primary w-full text-center block text-sm">Buy on Amazon</a>
+                    </div>
+                </div>
+
+                <!-- Book 5 -->
+                <div class="book-card reveal">
+                    <div class="relative h-80 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop" alt="City of Stars Paperback" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl text-[#1F2937] mb-2">City of Stars</h3>
+                        <p class="font-body text-sm text-gray-500 mb-4">Paperback Edition · 298 pages</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-heading text-2xl text-[#BE185D]">$13.99</span>
+                            <span class="text-xs text-green-600 bg-green-50 px-3 py-1 rounded-full font-body">In Stock</span>
+                        </div>
+                        <a href="https://www.amazon.com" target="_blank" class="btn-primary w-full text-center block text-sm">Buy on Amazon</a>
+                    </div>
+                </div>
+
+                <!-- Book 6 -->
+                <div class="book-card reveal">
+                    <div class="relative h-80 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=400&h=600&fit=crop" alt="The Duchess's Secret Paperback" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl text-[#1F2937] mb-2">The Duchess's Secret</h3>
+                        <p class="font-body text-sm text-gray-500 mb-4">Paperback Edition · 420 pages</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-heading text-2xl text-[#BE185D]">$17.99</span>
+                            <span class="text-xs text-green-600 bg-green-50 px-3 py-1 rounded-full font-body">In Stock</span>
+                        </div>
+                        <a href="https://www.amazon.com" target="_blank" class="btn-primary w-full text-center block text-sm">Buy on Amazon</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IngramSpark Integration -->
+    <section class="py-20 bg-white/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <p class="text-[#BE185D] font-body text-sm tracking-[0.3em] mb-4">DISTRIBUTION</p>
+                <h2 class="font-heading text-4xl md:text-5xl text-[#1F2937] mb-4">Global <span class="gradient-text">Distribution</span></h2>
+                <p class="font-body text-gray-600">Our paperbacks are distributed worldwide through IngramSpark, ensuring availability at your favorite bookstore.</p>
+            </div>
+            <div class="ingram-placeholder reveal cursor-pointer" onclick="showToast('✨ IngramSpark integration coming soon!')">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] flex items-center justify-center shadow-lg">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="font-heading text-2xl text-[#1F2937] mb-2">IngramSpark Integration</h3>
+                <p class="font-body text-gray-500 mb-4 max-w-md mx-auto">Click to connect with IngramSpark for wholesale orders and bookstore distribution.</p>
+                <span class="inline-block px-6 py-2 bg-[#FCE7F3] text-[#BE185D] rounded-full text-sm font-body">Coming Soon</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Retailers -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <p class="text-[#BE185D] font-body text-sm tracking-[0.3em] mb-4">FIND MY BOOKS</p>
+                <h2 class="font-heading text-3xl md:text-4xl text-[#1F2937] mb-4">Also Available <span class="gradient-text">At</span></h2>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 reveal">
+                <a href="https://www.amazon.com" target="_blank" class="retailer-btn">
+                    <svg class="w-7 h-7 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.582.215-.084.438-.063.66.063.177.105.264.24.264.42v.75c0 .178-.066.35-.197.51-.132.16-.29.27-.48.33-3.143 1.15-6.39 1.725-9.74 1.725-4.79 0-9.36-1.25-13.71-3.748-.15-.09-.225-.23-.225-.42v-.75c0-.18.06-.33.18-.45.12-.12.27-.18.45-.18h.133zm6.37-6.57c0-1.59.45-2.85 1.35-3.78s2.1-1.39 3.6-1.39c1.44 0 2.61.48 3.51 1.44.9.96 1.35 2.19 1.35 3.69 0 1.56-.45 2.82-1.35 3.78s-2.1 1.44-3.6 1.44c-1.44 0-2.61-.48-3.51-1.44-.9-.96-1.35-2.22-1.35-3.78v.24zm2.25 0c0 1.02.24 1.83.72 2.43s1.14.9 1.98.9c.84 0 1.5-.3 1.98-.9s.72-1.41.72-2.43c0-1.02-.24-1.83-.72-2.43s-1.14-.9-1.98-.9c-.84 0-1.5.3-1.98.9s-.72 1.41-.72 2.43z"/></svg>
+                    <span class="font-body font-medium text-[#1F2937]">Amazon</span>
+                </a>
+                <a href="https://www.barnesandnoble.com" target="_blank" class="retailer-btn">
+                    <svg class="w-7 h-7 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                    <span class="font-body font-medium text-[#1F2937]">Barnes & Noble</span>
+                </a>
+                <a href="https://www.bookshop.org" target="_blank" class="retailer-btn">
+                    <svg class="w-7 h-7 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <span class="font-body font-medium text-[#1F2937]">Bookshop.org</span>
+                </a>
+                <a href="https://www.indiebound.org" target="_blank" class="retailer-btn">
+                    <svg class="w-7 h-7 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    <span class="font-body font-medium text-[#1F2937]">IndieBound</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-[#FCE7F3]/30 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] flex items-center justify-center shadow-md"><span class="text-white font-heading text-lg">OE</span></div>
+                        <span class="font-heading text-2xl text-[#BE185D]">Oney Erika</span>
+                    </div>
+                    <p class="font-body text-sm text-gray-500 leading-relaxed">Crafting stories that warm the heart and stir the soul.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading text-lg text-[#1F2937] mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Home</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">About</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Books</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading text-lg text-[#1F2937] mb-6">Shop</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">eBooks</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Paperback</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Newsletter</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Admin</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading text-lg text-[#1F2937] mb-6">Connect</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-11 h-11 rounded-full bg-[#FCE7F3] flex items-center justify-center hover:bg-[#F9A8D4] transition-all duration-300 hover:scale-110 shadow-sm" aria-label="Instagram"><svg class="w-5 h-5 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="#" class="w-11 h-11 rounded-full bg-[#FCE7F3] flex items-center justify-center hover:bg-[#F9A8D4] transition-all duration-300 hover:scale-110 shadow-sm" aria-label="Twitter"><svg class="w-5 h-5 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                        <a href="#" class="w-11 h-11 rounded-full bg-[#FCE7F3] flex items-center justify-center hover:bg-[#F9A8D4] transition-all duration-300 hover:scale-110 shadow-sm" aria-label="Facebook"><svg class="w-5 h-5 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-[#FCE7F3]/30 mt-12 pt-8 text-center">
+                <p class="font-body text-sm text-gray-400">&copy; 2026 Oney Erika. All rights reserved. Made with love.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span class="font-body text-sm text-[#1F2937]" id="toastMessage">Success!</span>
+    </div>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 800);
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            mobileMenuOverlay.classList.remove('hidden');
+        });
+
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            mobileMenuOverlay.classList.add('hidden');
+        });
+
+        mobileMenuOverlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            mobileMenuOverlay.classList.add('hidden');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Cart badge
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+        }
+        updateCartBadge();
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        // Retailer links - add tracking
+        document.querySelectorAll('.retailer-btn, .book-card .btn-primary').forEach(link => {
+            link.addEventListener('click', () => {
+                showToast('✨ Redirecting to retailer...');
+            });
+        });
+    </script>
+</body>
+</html>

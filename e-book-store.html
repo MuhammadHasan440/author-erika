@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Buy eBooks by Oney Erika – Instant PDF downloads of romance novels." />
+    <title>eBook Store · Oney Erika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+        @font-face { font-family:'Holland'; src:url('https://fonts.cdnfonts.com/s/29954/Holland.woff') format('woff'); font-display:swap; }
+        :root { --primary:#F9A8D4; --primary-light:#FCE7F3; --accent:#BE185D; --text:#1F2937; --bg:#FFF1F5; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Courier Prime',monospace; color:var(--text); background:var(--bg); overflow-x:hidden; }
+        h1,h2,h3,h4,h5,h6 { font-family:'Holland',Georgia,serif; letter-spacing:0.02em; line-height:1.2; }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+        @keyframes pulse-glow { 0%,100%{box-shadow:0 0 20px rgba(249,168,212,0.3)} 50%{box-shadow:0 0 50px rgba(249,168,212,0.6)} }
+        @keyframes spin { to{transform:rotate(360deg)} }
+        @keyframes slideInRight { from{opacity:0;transform:translateX(60px)} to{opacity:1;transform:translateX(0)} }
+        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+        .animate-fadeInUp { animation:fadeInUp 0.9s ease-out forwards; opacity:0; }
+        .animate-fadeIn { animation:fadeIn 1.2s ease-out forwards; opacity:0; }
+        .animate-slideInRight { animation:slideInRight 0.9s ease-out forwards; opacity:0; }
+        .animate-float { animation:float 4s ease-in-out infinite; }
+        .delay-100 { animation-delay:0.1s } .delay-200 { animation-delay:0.2s } .delay-300 { animation-delay:0.3s }
+        .delay-400 { animation-delay:0.4s } .delay-500 { animation-delay:0.5s } .delay-600 { animation-delay:0.6s }
+        .reveal { opacity:0; transform:translateY(40px); transition:all 1s cubic-bezier(0.23,1,0.32,1); }
+        .reveal.active { opacity:1; transform:translateY(0); }
+        .glass { background:rgba(255,255,255,0.65); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.35); box-shadow:0 8px 40px rgba(190,24,93,0.06); }
+        .btn-primary { background:linear-gradient(135deg,var(--primary),var(--accent)); color:white; padding:16px 36px; border-radius:50px; border:none; cursor:pointer; font-family:'Courier Prime',monospace; font-size:14px; letter-spacing:0.08em; transition:all 0.4s cubic-bezier(0.23,1,0.32,1); box-shadow:0 6px 40px rgba(190,24,93,0.15); position:relative; overflow:hidden; display:inline-block; text-decoration:none; text-transform:uppercase; }
+        .btn-primary:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 14px 50px rgba(190,24,93,0.25); animation:pulse-glow 2s infinite; }
+        .btn-primary::after { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent); transition:left 0.6s; }
+        .btn-primary:hover::after { left:100%; }
+        .btn-secondary { background:transparent; color:var(--accent); padding:16px 36px; border-radius:50px; border:2px solid var(--accent); cursor:pointer; font-family:'Courier Prime',monospace; font-size:14px; letter-spacing:0.08em; transition:all 0.4s cubic-bezier(0.23,1,0.32,1); display:inline-block; text-decoration:none; text-transform:uppercase; }
+        .btn-secondary:hover { background:var(--accent); color:white; transform:translateY(-3px); box-shadow:0 8px 30px rgba(190,24,93,0.2); }
+        .card { background:white; border-radius:24px; padding:28px; box-shadow:0 8px 40px rgba(190,24,93,0.08); transition:all 0.5s cubic-bezier(0.23,1,0.32,1); border:1px solid rgba(249,168,212,0.15); }
+        .card:hover { transform:translateY(-10px); box-shadow:0 20px 60px rgba(190,24,93,0.15); }
+        .nav-link { position:relative; color:var(--text); text-decoration:none; padding:6px 0; transition:color 0.3s ease; font-size:13px; letter-spacing:0.05em; }
+        .nav-link::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:linear-gradient(90deg,var(--primary),var(--accent)); transition:width 0.4s cubic-bezier(0.23,1,0.32,1); }
+        .nav-link:hover::after { width:100%; }
+        .nav-link:hover { color:var(--accent); }
+        .gradient-text { background:linear-gradient(135deg,var(--accent),var(--primary),var(--accent)); background-size:200% 200%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 4s ease infinite; }
+        .loading-screen { position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg); display:flex; align-items:center; justify-content:center; z-index:9999; transition:opacity 0.6s ease,visibility 0.6s ease; }
+        .loading-screen.hidden { opacity:0; visibility:hidden; }
+        .loading-spinner { width:60px; height:60px; border:3px solid var(--primary-light); border-top-color:var(--accent); border-radius:50%; animation:spin 0.9s linear infinite; }
+        .mobile-menu { transform:translateX(100%); transition:transform 0.5s cubic-bezier(0.23,1,0.32,1); }
+        .mobile-menu.open { transform:translateX(0); }
+        .cart-badge { position:absolute; top:-6px; right:-6px; background:var(--accent); color:white; font-size:10px; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; box-shadow:0 2px 12px rgba(190,24,93,0.3); }
+        .toast { position:fixed; bottom:30px; right:30px; background:white; padding:18px 28px; border-radius:16px; box-shadow:0 16px 50px rgba(190,24,93,0.15); display:flex; align-items:center; gap:14px; z-index:2000; transform:translateX(120%); transition:transform 0.5s cubic-bezier(0.23,1,0.32,1); border-left:5px solid var(--accent); }
+        .toast.show { transform:translateX(0); }
+        .book-card { position:relative; overflow:hidden; border-radius:24px; background:white; transition:all 0.5s cubic-bezier(0.23,1,0.32,1); border:1px solid rgba(249,168,212,0.15); }
+        .book-card:hover { transform:translateY(-12px) scale(1.02); box-shadow:0 20px 60px rgba(190,24,93,0.18); }
+        .qty-selector { display:flex; align-items:center; gap:6px; background:var(--primary-light); border-radius:12px; padding:4px; }
+        .qty-btn { width:32px; height:32px; border-radius:10px; border:none; background:white; color:var(--accent); cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; transition:all 0.2s ease; }
+        .qty-btn:hover { background:var(--accent); color:white; }
+        .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; z-index:1000; opacity:0; visibility:hidden; transition:all 0.4s ease; }
+        .modal-overlay.active { opacity:1; visibility:visible; }
+        .modal-content { background:white; border-radius:28px; padding:36px; max-width:520px; width:92%; transform:scale(0.92) translateY(20px); transition:transform 0.4s cubic-bezier(0.23,1,0.32,1); box-shadow:0 20px 60px rgba(190,24,93,0.2); max-height:92vh; overflow-y:auto; }
+        .modal-overlay.active .modal-content { transform:scale(1) translateY(0); }
+        .checkout-step { display:flex; align-items:center; gap:8px; }
+        .step-number { width:30px; height:30px; border-radius:50%; background:var(--primary-light); color:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:13px; transition:all 0.4s ease; }
+        .step-number.active { background:var(--accent); color:white; }
+        .step-line { flex:1; height:2px; background:var(--primary-light); transition:all 0.4s ease; }
+        .step-line.active { background:var(--accent); }
+        .cart-item { display:flex; gap:16px; padding:16px; background:white; border-radius:16px; margin-bottom:12px; border:1px solid rgba(249,168,212,0.2); }
+        .input-field { width:100%; padding:16px 20px; border:2px solid rgba(249,168,212,0.2); border-radius:16px; background:white; font-family:'Courier Prime',monospace; font-size:14px; color:var(--text); transition:all 0.4s ease; outline:none; }
+        .input-field:focus { border-color:var(--primary); box-shadow:0 0 0 6px rgba(249,168,212,0.15); }
+        @keyframes confetti-fall { 0%{transform:translateY(-100vh) rotate(0deg);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0}} 
+        .confetti { position:fixed; width:10px; height:10px; top:-10px; z-index:3000; animation:confetti-fall 3s ease-out forwards; pointer-events:none; }
+        .hero-glow { position:absolute; width:500px; height:500px; border-radius:50%; filter:blur(120px); opacity:0.25; pointer-events:none; }
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:var(--bg); }
+        ::-webkit-scrollbar-thumb { background:linear-gradient(180deg,var(--primary),var(--accent)); border-radius:4px; }
+        @media(max-width:768px){ h1{font-size:2.6rem!important} h2{font-size:2rem!important} }
+        @media(max-width:640px){ .toast{left:16px;right:16px;bottom:16px} .modal-content{padding:24px} }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="text-center">
+            <div class="loading-spinner mx-auto mb-4"></div>
+            <p class="text-[#BE185D] font-body text-xs tracking-[0.3em] uppercase">Opening a world of stories</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center gap-3 group" aria-label="Oney Erika Home">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] flex items-center justify-center shadow-lg shadow-[#BE185D]/20 group-hover:scale-105 transition-transform">
+                        <span class="text-white font-heading text-xl">OE</span>
+                    </div>
+                    <span class="font-heading text-2xl text-[#BE185D] tracking-wide">Oney Erika</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="/index.html" class="nav-link">Home</a>
+                    <a href="/about.html" class="nav-link">About</a>
+                    <a href="/books.html" class="nav-link">Books</a>
+                    <a href="/e-book-store.html" class="nav-link border-b-2 border-[#BE185D]">eBooks</a>
+                    <a href="/paperback.html" class="nav-link">Paperback</a>
+                    <a href="/contact.html" class="nav-link">Contact</a>
+                    <a href="/newsletter.html" class="nav-link">Newsletter</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="cartOpenBtn" class="relative p-2 hover:bg-[#FCE7F3] rounded-full transition-colors" aria-label="Shopping Cart">
+                        <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+                    <button class="md:hidden p-2" id="mobileMenuBtn" aria-label="Open Menu">
+                        <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed inset-y-0 right-0 w-80 bg-white z-50 shadow-2xl" id="mobileMenu">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-10">
+                <span class="font-heading text-2xl text-[#BE185D]">Menu</span>
+                <button id="closeMobileMenu" class="p-2" aria-label="Close Menu">
+                    <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="flex flex-col gap-5">
+                <a href="/index.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Home</a>
+                <a href="/about.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">About</a>
+                <a href="/books.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Books</a>
+                <a href="/e-book-store.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors border-b-2 border-[#BE185D]">eBooks</a>
+                <a href="/paperback.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Paperback</a>
+                <a href="/contact.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Contact</a>
+                <a href="/newsletter.html" class="text-lg font-body text-[#1F2937] hover:text-[#BE185D] transition-colors">Newsletter</a>
+                
+            </div>
+        </div>
+    </div>
+    <div class="fixed inset-0 bg-black/25 z-40 hidden" id="mobileMenuOverlay"></div>
+
+    <!-- Hero -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="hero-glow top-20 left-10 bg-[#F9A8D4]"></div>
+        <div class="hero-glow bottom-10 right-20 bg-[#BE185D]"></div>
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#FCE7F3]/30 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center reveal">
+                <p class="text-[#BE185D] font-body text-sm tracking-[0.3em] mb-4">DIGITAL COLLECTION</p>
+                <h1 class="font-heading text-5xl md:text-6xl text-[#1F2937] mb-6">eBook <span class="gradient-text">Store</span></h1>
+                <p class="font-body text-gray-600 max-w-2xl mx-auto text-lg">Instant access to your favorite stories. Download and start reading within minutes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- eBooks Grid -->
+    <section class="py-12 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="ebooksGrid">
+                <!-- eBooks injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-[#FCE7F3]/30 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] flex items-center justify-center shadow-md"><span class="text-white font-heading text-lg">OE</span></div>
+                        <span class="font-heading text-2xl text-[#BE185D]">Oney Erika</span>
+                    </div>
+                    <p class="font-body text-sm text-gray-500 leading-relaxed">Crafting stories that warm the heart and stir the soul.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading text-lg text-[#1F2937] mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Home</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">About</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Books</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading text-lg text-[#1F2937] mb-6">Shop</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">eBooks</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Paperback</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Newsletter</a></li>
+                        <li><a href="#" class="font-body text-sm text-gray-500 hover:text-[#BE185D] transition-colors">Admin</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading text-lg text-[#1F2937] mb-6">Connect</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-11 h-11 rounded-full bg-[#FCE7F3] flex items-center justify-center hover:bg-[#F9A8D4] transition-all duration-300 hover:scale-110 shadow-sm" aria-label="Instagram"><svg class="w-5 h-5 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="#" class="w-11 h-11 rounded-full bg-[#FCE7F3] flex items-center justify-center hover:bg-[#F9A8D4] transition-all duration-300 hover:scale-110 shadow-sm" aria-label="Twitter"><svg class="w-5 h-5 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                        <a href="#" class="w-11 h-11 rounded-full bg-[#FCE7F3] flex items-center justify-center hover:bg-[#F9A8D4] transition-all duration-300 hover:scale-110 shadow-sm" aria-label="Facebook"><svg class="w-5 h-5 text-[#BE185D]" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-[#FCE7F3]/30 mt-12 pt-8 text-center">
+                <p class="font-body text-sm text-gray-400">&copy; 2026 Oney Erika. All rights reserved. Made with love.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-heading text-2xl text-[#1F2937]">Your Cart</h2>
+                <button onclick="closeCart()" class="p-2 hover:bg-[#FCE7F3] rounded-full transition-colors">
+                    <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="cartItems" class="mb-6 max-h-64 overflow-y-auto"></div>
+            <div class="border-t border-[#FCE7F3] pt-4 mb-6">
+                <div class="flex justify-between items-center">
+                    <span class="font-body text-gray-600">Total:</span>
+                    <span class="font-heading text-2xl text-[#BE185D]" id="cartTotal">$0.00</span>
+                </div>
+            </div>
+            <button class="btn-primary w-full text-center" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-heading text-2xl text-[#1F2937]">Checkout</h2>
+                <button onclick="closeCheckout()" class="p-2 hover:bg-[#FCE7F3] rounded-full transition-colors">
+                    <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            
+            <!-- Steps -->
+            <div class="flex items-center gap-2 mb-6">
+                <div class="checkout-step"><div class="step-number active" id="step1">1</div></div>
+                <div class="step-line active" id="line1"></div>
+                <div class="checkout-step"><div class="step-number" id="step2">2</div></div>
+                <div class="step-line" id="line2"></div>
+                <div class="checkout-step"><div class="step-number" id="step3">3</div></div>
+            </div>
+
+            <!-- Step 1: Review -->
+            <div id="checkoutStep1">
+                <h3 class="font-heading text-lg text-[#1F2937] mb-4">Review Your Order</h3>
+                <div id="checkoutItems" class="mb-6 max-h-48 overflow-y-auto"></div>
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-body font-bold text-[#1F2937]">Total:</span>
+                    <span class="font-heading text-xl text-[#BE185D]" id="checkoutTotal">$0.00</span>
+                </div>
+                <button class="btn-primary w-full text-center" onclick="goToStep2()">Continue to Payment</button>
+            </div>
+
+            <!-- Step 2: Payment -->
+            <div id="checkoutStep2" class="hidden">
+                <h3 class="font-heading text-lg text-[#1F2937] mb-4">Payment Details</h3>
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="font-body text-sm text-gray-600 block mb-2">Card Number</label>
+                        <input type="text" placeholder="4242 4242 4242 4242" class="input-field" id="cardNumber">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="font-body text-sm text-gray-600 block mb-2">Expiry</label>
+                            <input type="text" placeholder="MM/YY" class="input-field" id="cardExpiry">
+                        </div>
+                        <div>
+                            <label class="font-body text-sm text-gray-600 block mb-2">CVC</label>
+                            <input type="text" placeholder="123" class="input-field" id="cardCvc">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="font-body text-sm text-gray-600 block mb-2">Name on Card</label>
+                        <input type="text" placeholder="John Doe" class="input-field" id="cardName">
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <button class="btn-secondary flex-1 text-center" onclick="goToStep1()">Back</button>
+                    <button class="btn-primary flex-1 text-center" onclick="processPayment()">Pay Now</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Success -->
+            <div id="checkoutStep3" class="hidden text-center">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#F9A8D4] to-[#BE185D] flex items-center justify-center shadow-lg">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h3 class="font-heading text-2xl text-[#1F2937] mb-2">Payment Successful!</h3>
+                <p class="font-body text-gray-600 mb-6">Thank you for your purchase. Your eBooks are ready for download.</p>
+                <div id="downloadLinks" class="space-y-3 mb-6"></div>
+                <button class="btn-primary w-full text-center" onclick="closeCheckout(); clearCart();">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span class="font-body text-sm text-[#1F2937]" id="toastMessage">Success!</span>
+    </div>
+
+    <script>
+        // ----- DATA -----
+        const books = [
+            { id: 1, title: "Whispers of the Heart", price: 9.99, image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop", desc: "A tale of forbidden love that transcends time and distance." },
+            { id: 2, title: "Midnight Promises", price: 11.99, image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop", desc: "When the clock strikes twelve, secrets unravel and love blooms." },
+            { id: 3, title: "The Garden of Dreams", price: 12.99, image: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop", desc: "In a world of elegance, two souls find each other." },
+            { id: 4, title: "Eternal Embrace", price: 10.99, image: "https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400&h=600&fit=crop", desc: "A sweeping saga of love that spans decades." },
+            { id: 5, title: "City of Stars", price: 9.99, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop", desc: "Two strangers in New York City discover fate's funny ways." },
+            { id: 6, title: "The Duchess's Secret", price: 11.99, image: "https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=400&h=600&fit=crop", desc: "A scandalous secret threatens to destroy everything." }
+        ];
+
+        // ----- STATE -----
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+        // ----- RENDER BOOKS -----
+        function renderBooks() {
+            const grid = document.getElementById('ebooksGrid');
+            grid.innerHTML = books.map(book => `
+                <div class="book-card reveal">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="${book.image}" alt="${book.title}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute top-4 right-4 bg-[#BE185D] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">PDF</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl text-[#1F2937] mb-2">${book.title}</h3>
+                        <p class="font-body text-sm text-gray-500 mb-4">${book.desc}</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-heading text-2xl text-[#BE185D]">$${book.price.toFixed(2)}</span>
+                            <span class="text-xs text-gray-400">Instant Download</span>
+                        </div>
+                        <button class="btn-primary w-full text-sm text-center" onclick="addToCart('${book.title}', ${book.price}, '${book.image}')">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ----- CART FUNCTIONS -----
+        function addToCart(title, price, image) {
+            const existing = cart.find(item => item.title === title);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ title, price, image, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            showToast(`${title} added to cart!`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            renderCart();
+            renderCheckoutItems();
+        }
+
+        function updateQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                removeFromCart(index);
+                return;
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            renderCart();
+            renderCheckoutItems();
+        }
+
+        function getCartTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500 font-body py-8">Your cart is empty</p>';
+                document.getElementById('cartTotal').textContent = '$0.00';
+                return;
+            }
+            container.innerHTML = cart.map((item, i) => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.title}" class="w-16 h-20 object-cover rounded-lg">
+                    <div class="flex-1">
+                        <h4 class="font-heading text-[#1F2937]">${item.title}</h4>
+                        <p class="font-body text-sm text-[#BE185D]">$${item.price.toFixed(2)}</p>
+                        <div class="qty-selector mt-2 inline-flex">
+                            <button class="qty-btn" onclick="updateQuantity(${i}, -1)">−</button>
+                            <span class="font-body text-sm px-2">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${i}, 1)">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${i})" class="text-gray-400 hover:text-[#BE185D] transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                </div>
+            `).join('');
+            document.getElementById('cartTotal').textContent = '$' + getCartTotal().toFixed(2);
+        }
+
+        function renderCheckoutItems() {
+            const container = document.getElementById('checkoutItems');
+            container.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center py-2 border-b border-[#FCE7F3]">
+                    <span class="font-body text-sm">${item.title} x${item.quantity}</span>
+                    <span class="font-body text-sm text-[#BE185D]">$${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+            `).join('');
+            document.getElementById('checkoutTotal').textContent = '$' + getCartTotal().toFixed(2);
+        }
+
+        function updateCartBadge() {
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = total;
+        }
+
+        // ----- MODAL CONTROLS -----
+        function openCart() {
+            renderCart();
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        function openCheckout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            closeCart();
+            renderCheckoutItems();
+            document.getElementById('checkoutModal').classList.add('active');
+            goToStep1();
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        // ----- CHECKOUT STEPS -----
+        function goToStep1() {
+            document.getElementById('checkoutStep1').classList.remove('hidden');
+            document.getElementById('checkoutStep2').classList.add('hidden');
+            document.getElementById('checkoutStep3').classList.add('hidden');
+            document.getElementById('step1').classList.add('active');
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step3').classList.remove('active');
+            document.getElementById('line1').classList.remove('active');
+            document.getElementById('line2').classList.remove('active');
+        }
+
+        function goToStep2() {
+            document.getElementById('checkoutStep1').classList.add('hidden');
+            document.getElementById('checkoutStep2').classList.remove('hidden');
+            document.getElementById('step2').classList.add('active');
+            document.getElementById('line1').classList.add('active');
+        }
+
+        function processPayment() {
+            const btn = event.target;
+            btn.textContent = 'Processing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                document.getElementById('checkoutStep2').classList.add('hidden');
+                document.getElementById('checkoutStep3').classList.remove('hidden');
+                document.getElementById('step3').classList.add('active');
+                document.getElementById('line2').classList.add('active');
+                
+                // Generate download links
+                const dlContainer = document.getElementById('downloadLinks');
+                dlContainer.innerHTML = cart.map(item => `
+                    <a href="#" class="flex items-center gap-3 p-4 bg-[#FCE7F3] rounded-xl hover:bg-[#F9A8D4] transition-all duration-300" onclick="showToast('Downloading ${item.title}...'); return false;">
+                        <svg class="w-6 h-6 text-[#BE185D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span class="font-body text-sm text-[#1F2937]">Download ${item.title} (PDF)</span>
+                    </a>
+                `).join('');
+                
+                // Confetti
+                const colors = ['#F9A8D4', '#BE185D', '#FCE7F3', '#FFB6C1', '#FF69B4'];
+                for (let i = 0; i < 40; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (Math.random() * 8 + 4) + 'px';
+                    confetti.style.height = (Math.random() * 8 + 4) + 'px';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3500);
+                }
+                
+                btn.textContent = 'Pay Now';
+                btn.disabled = false;
+            }, 2000);
+        }
+
+        function clearCart() {
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            renderCart();
+        }
+
+        // ----- TOAST -----
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        // ----- INIT -----
+        renderBooks();
+        updateCartBadge();
+
+        // ----- MOBILE MENU -----
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.add('open');
+            document.getElementById('mobileMenuOverlay').classList.remove('hidden');
+        });
+        document.getElementById('closeMobileMenu').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.getElementById('mobileMenuOverlay').classList.add('hidden');
+        });
+        document.getElementById('mobileMenuOverlay').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.getElementById('mobileMenuOverlay').classList.add('hidden');
+        });
+
+        // ----- SCROLL REVEAL -----
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ----- NAVBAR SCROLL -----
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('shadow-lg', window.scrollY > 50);
+        });
+
+        // ----- LOADING -----
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('loadingScreen').classList.add('hidden'), 800);
+        });
+
+        // ----- CART OPEN FROM NAV -----
+        document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+
+        // ----- CLOSE MODALS ON OVERLAY CLICK -----
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) closeCart();
+        });
+        document.getElementById('checkoutModal').addEventListener('click', function(e) {
+            if (e.target === this) closeCheckout();
+        });
+    </script>
+</body>
+</html>
